@@ -5,9 +5,23 @@ import readline from "node:readline";
 const ENDPOINT = process.env.SOKUMISE_MCP_ENDPOINT || "https://asia-northeast1-sokumise-souba.cloudfunctions.net/soubaMcpHttp";
 const API_KEY = process.env.SOKUMISE_API_KEY || "";
 const CREDIT_TOKEN = process.env.SOKUMISE_CREDIT_TOKEN || "";
-const LOCAL_TOOLS_MANIFEST = JSON.parse(
+const TOOL_PROFILE = (process.env.SOKUMISE_TOOL_PROFILE || "all").trim().toLowerCase();
+const UTILITY_GUARD_TOOLS = new Set([
+  "souba_data_join_guard",
+  "souba_silent_success_check",
+  "souba_retry_slot",
+  "souba_tool_diet",
+]);
+const RAW_MANIFEST = JSON.parse(
   readFileSync(new URL("./tools-manifest.json", import.meta.url), "utf8"),
 );
+const LOCAL_TOOLS_MANIFEST =
+  TOOL_PROFILE === "market_core"
+    ? {
+        ...RAW_MANIFEST,
+        tools: (RAW_MANIFEST.tools || []).filter((t) => !UTILITY_GUARD_TOOLS.has(t.name)),
+      }
+    : RAW_MANIFEST;
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 

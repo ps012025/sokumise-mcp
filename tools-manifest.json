@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "souba_discover",
-      "description": "Discover Sokumise catalog coverage, available free and paid endpoints, and x402 v2 payment gate settings. Call this at session start before searching SKUs or calling utility tools. Completely free with no API key or credits required.",
+      "description": "Discover Sokumise catalog coverage (including the full list of all 28 hobby categories and per-category SKU counts), available free and paid endpoints, and x402 v2 payment gate settings. Call this at session start before searching SKUs or calling utility tools. Completely free with no API key or credits required.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -16,7 +16,7 @@
     },
     {
       "name": "souba_search_preview",
-      "description": "Search 16,000+ Japanese TCG, Gunpla, and hobby SKUs by Japanese or English keyword to get reference avgYen, measuredAt, sampleCount, confidence, and availablePaidFields. Use this free preview to identify exact SKU IDs before calling souba_search_full or souba_get_sku. No API key or credits required.",
+      "description": "Search 800+ deep-tracked curated SKUs (from a 16,180+ observed Japanese TCG, Gunpla, and hobby index) across 28 categories by Japanese or English keyword to get reference avgYen, measuredAt, sampleCount, confidence, and availablePaidFields. [ROUTING] Use this free preview ONLY to locate exact SKU IDs and check data confidence; use souba_search_full instead when you need condition-segmented pricing, US landedCostUs, or volatility signals. No API key or credits required.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -50,7 +50,7 @@
     },
     {
       "name": "souba_search_full",
-      "description": "Search Japanese hobby SKUs and return full paid signals including provenance, condition-segmented pricing, post-Section 321 US landedCostUs, history returns/volatility, and high/low analytics. Use this instead of souba_search_preview when you need complete quantitative signals. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "description": "Search curated Japanese hobby SKUs and return full paid signals including provenance, condition-segmented pricing, post-Section 321 US landedCostUs, history returns/volatility, and high/low analytics. [ROUTING] Use this paid search instead of souba_search_preview when you already intend to run quantitative valuation or US arbitrage analysis; do NOT use it merely to look up SKU IDs. Requires an ssk_ API key, scred_ credit, or x402 payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -84,7 +84,7 @@
     },
     {
       "name": "souba_feed",
-      "description": "Fetch ranked Japanese hobby market feeds for movers, leading signals, cross-border arbitrage, price gaps, or trending items. Use this when scanning market-wide opportunities rather than looking up a single SKU. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "description": "Fetch up to 50 ranked Japanese hobby market rows along a single feed axis (movers, leading, arbitrage, gap, or trending). [ROUTING] Use this when drilling down into one specific ranking axis; use souba_market_snapshot instead when you want a combined daily briefing across all 28 category totals and live FX rates. Requires an ssk_ API key, scred_ credit, or x402 payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -122,7 +122,7 @@
     },
     {
       "name": "souba_get_sku",
-      "description": "Fetch a specific Japanese hobby SKU by exact ID. Use fields='preview' for free confidence and availablePaidFields metadata, or fields='full' for provenance, pricing, US landedCostUs, history, and signals. Preview is free; full mode requires an ssk_ key, scred_ credit, or x402 payment.",
+      "description": "Fetch current valuation, condition-segmented pricing, US landedCostUs, provenance, and summary metrics for a single Japanese hobby SKU by exact ID. [ROUTING] Use this for current SKU pricing and US landed cost; use souba_get_price_history instead when you need the chronological daily time-series price array. Preview is free; fields='full' requires an ssk_ key, scred_ credit, or x402 payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -200,7 +200,7 @@
     },
     {
       "name": "souba_get_price_history",
-      "description": "Retrieve time-series price history for an exact SKU ID with synthetic catalog_history_rollover entries excluded. Use fields='preview' for latest observed date and freshness SLA, or fields='full' for historySeries plus 7d/30d/90d returns and volatility. Preview is free; full mode requires a key, credit, or x402 payment.",
+      "description": "Retrieve the chronological daily time-series price array for an exact SKU ID (with synthetic catalog_history_rollover entries excluded) plus 7d/30d/90d returns and volatility. [ROUTING] Use this instead of souba_get_sku when you need historical daily price points or volatility curves; use souba_get_sku for current condition-segmented pricing and US landedCostUs. Preview is free; fields='full' requires a key, credit, or x402 payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -250,7 +250,7 @@
     },
     {
       "name": "souba_market_snapshot",
-      "description": "Fetch a market-wide daily snapshot containing top movers, top cross-border arbitrage pairs, category totals, and daily FX rates. Use this for daily portfolio or market briefings across all 28 categories. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "description": "Fetch a once-daily market-wide briefing combining category totals across all 28 hobby categories, live JPY/USD FX rates, and top mover/arbitrage summaries. [ROUTING] Use this for an overall daily market overview and FX check; use souba_feed instead when you want a deep ranked list (up to 50 items) for one specific feed axis. Requires an ssk_ API key, scred_ credit, or x402 payment.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -390,7 +390,7 @@
     },
     {
       "name": "souba_data_join_guard",
-      "description": "Verify dataset join cardinality (1:1, 1:N, N:1, N:M), composite keys, unit synonyms, time periods, null/orphan keys, and row inflation before joining two tables. Use this before merging marketplace feeds or analytics tables to prevent silent metric inflation. Free preview or $0.001/op in paid mode.",
+      "description": "Guard Japanese hobby marketplace and SKU catalog joins against cardinality mismatches (1:1, 1:N, N:1, N:M), unit synonyms (BOX/pack/case), composite keys, null/orphan IDs, and row inflation. Use this before merging EC/flea-market price feeds with Sokumise SKU tables to prevent silent metric inflation. Free preview or $0.001/op in paid mode.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -447,7 +447,7 @@
     },
     {
       "name": "souba_silent_success_check",
-      "description": "Detect HTTP 200 responses that silently ignore requested filters or constraints, and flag not_verifiable payloads when constraint fields are missing. Use this post-fetch guard after calling external APIs to catch silent partial/unfiltered responses. Free preview or $0.001/op in paid mode.",
+      "description": "Audit upstream Japanese EC and hobby-marketplace HTTP 200 responses that silently ignore requested query filters (e.g., sold-only or condition constraints) and flag not_verifiable payloads. Use this post-fetch guard during hobby market data collection to catch silent unfiltered responses. Free preview or $0.001/op in paid mode.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -496,7 +496,7 @@
     },
     {
       "name": "souba_retry_slot",
-      "description": "Compute a deterministic, dispersed multi-agent backoff slot in milliseconds using endpointKey, agentId, retrySequence, and requestId. Use this after HTTP 429 or transient errors to prevent thundering-herd retry collisions across concurrent agents. Free preview or $0.001/op in paid mode.",
+      "description": "Compute a deterministic, dispersed multi-agent backoff slot in milliseconds for Japanese hobby-marketplace and catalog API polling after HTTP 429 or transient errors. Use this to prevent thundering-herd retry collisions across concurrent price-monitoring agents. Free preview or $0.001/op in paid mode.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -569,7 +569,7 @@
     },
     {
       "name": "souba_tool_diet",
-      "description": "Select a compact subset of MCP tools matching a bilingual Japanese or English task description while preserving inputSchema, riskLevel, and context budget. Use this before LLM inference when tool catalogs are large to cut prompt token overhead. Free preview or $0.001/op in paid mode.",
+      "description": "Select a compact subset of MCP tools matching a bilingual Japanese or English hobby-market task description while preserving inputSchema, riskLevel, and context budget. Use this before LLM inference when combining Sokumise and external marketplace tool catalogs to cut prompt token overhead. Free preview or $0.001/op in paid mode.",
       "inputSchema": {
         "type": "object",
         "properties": {

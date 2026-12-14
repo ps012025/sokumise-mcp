@@ -12,7 +12,9 @@ Standard searches on Japanese marketplaces (Mercari JP, Yahoo! Auctions) are hea
 
 ## Why Use Sokumise MCP?
 
+- **Catalog Coverage (3-Tier Funnel)**: `800+` deep-tracked curated SKUs (selected from `16,180+` observed items across **28 categories**), with `230+` 7-day verified fresh SKUs for ranking feeds.
 - **Free Discovery & Preview Out of the Box**: 9 tools work with **zero API key** (`souba_discover`, `souba_search_preview`, `souba_get_freshness`, `souba_telemetry`, `souba_get_balance`, `souba_get_sources`, `souba_sandbox_preview`, plus free preview modes on `souba_get_sku`, `souba_get_price_history`, and `souba_get_japan_sold_evidence`).
+- **Tool Profile Switch (`SOKUMISE_TOOL_PROFILE`)**: Exposes all 18 tools by default; set `SOKUMISE_TOOL_PROFILE=market_core` to expose only the 14 hobby-market & offer-preflight tools (excluding the 4 pipeline guard utilities).
 - **Japan Sold Evidence & US Landed Cost**: Separates verified completed Japan sales from active asks, with post–Section 321 landed-cost estimates for US collectors.
 - **5-Tool Agent Utility Rail (`$0.001/op`)**: Japanese offer normalization (`souba_jp_offer_preflight`), dataset join guard (`souba_data_join_guard`), silent-200 detector (`souba_silent_success_check`), dispersed retry slotter (`souba_retry_slot`), and bilingual JP+EN tool selector (`souba_tool_diet`).
 - **Agent-Native Monetization (`x402 v2`)**: Supports Coinbase CDP `x402 v2` prepaid credits on Base (`eip155:8453`) and Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`), plus standard `X-Souba-Api-Key` (`ssk_...`) / `X-Souba-Api-Credit` (`scred_...`) headers.
