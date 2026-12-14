@@ -1,13 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ps012025/sokumise-mcp",
+  "title": "Sokumise Japanese TCG & Hobby Price Intelligence",
   "description": "Japanese TCG, Gunpla & hobby price intelligence + 5-tool Agent Utility Rail (18 tools, x402).",
   "websiteUrl": "https://sokumise.com/api",
+  "icons": [
+    {
+      "src": "https://sokumise.com/icon-square.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/ps012025/sokumise-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
