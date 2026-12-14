@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+import readline from "node:readline";
+
+const ENDPOINT = process.env.SOKUMISE_MCP_ENDPOINT || "https://asia-northeast1-sokumise-souba.cloudfunctions.net/soubaMcpHttp";
+const API_KEY = process.env.SOKUMISE_API_KEY || "";
+const CREDIT_TOKEN = process.env.SOKUMISE_CREDIT_TOKEN || "";
+
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+
+rl.on("line", async (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  let req;
+  try {
+    req = JSON.parse(trimmed);
+  } catch {
+    return;
+  }
+  const hasId = req && Object.prototype.hasOwnProperty.call(req, "id") && req.id !== null && req.id !== undefined;
+  try {
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream"
+    };
+    if (API_KEY) headers["X-Souba-Api-Key"] = API_KEY;
+    if (CREDIT_TOKEN) headers["X-Souba-Api-Credit"] = CREDIT_TOKEN;
+
+    const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(req) });
+    const text = await res.text();
+    if (!hasId) return;
+    let payload;
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = { jsonrpc: "2.0", id: req.id, error: { code: -32603, message: `Upstream HTTP ${res.status}` } };
+    }
+    process.stdout.write(JSON.stringify(payload) + "\n");
+  } catch (err) {
+    if (!hasId) return;
+    process.stdout.write(JSON.stringify({
+      jsonrpc: "2.0",
+      id: req.id,
+      error: { code: -32603, message: err instanceof Error ? err.message : String(err) }
+    }) + "\n");
+  }
+});

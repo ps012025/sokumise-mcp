@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sokumise/sokumise-souba-market-signals",
+  "description": "Noise-filtered Japanese TCG, Gunpla & hobby prices, Japan Sold Evidence, US landed cost & 5-tool Agent Utility Rail (18 tools).",
+  "websiteUrl": "https://sokumise.com/api",
+  "repository": {
+    "url": "https://github.com/ps012025/sokumise-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://asia-northeast1-sokumise-souba.cloudfunctions.net/soubaMcpHttp"
+    }
+  ]
+}

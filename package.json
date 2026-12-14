@@ -1,0 +1,14 @@
+{
+  "name": "@sokumise/mcp-server",
+  "version": "1.0.0",
+  "description": "STDIO-to-Streamable-HTTP MCP bridge for Sokumise Souba Market Signals & Agent Utility MCP (18 tools)",
+  "type": "module",
+  "bin": {
+    "sokumise-mcp": "./index.mjs"
+  },
+  "main": "index.mjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
