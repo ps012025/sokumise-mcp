@@ -19,9 +19,51 @@ Standard searches on Japanese marketplaces (Mercari JP, Yahoo! Auctions) are hea
 
 ---
 
-## Quick Start (MCP Client Configuration)
+## Repository Contents & Running Locally (STDIO / Docker)
 
-Connect directly to the hosted Streamable HTTP MCP endpoint from **Cursor**, **Claude Desktop**, or any HTTP-capable MCP client:
+This open-source (MIT) repository includes a runnable local STDIO MCP server (`index.mjs`) and `Dockerfile` that expose all 18 Sokumise MCP tools locally for Claude Desktop, Cursor, or Docker-based MCP inspectors.
+
+### Files
+- `index.mjs`: Zero-dependency Node.js (>=20) STDIO JSON-RPC MCP server implementation.
+- `Dockerfile`: Alpine container image (`node:22-alpine`) running `index.mjs` over STDIO.
+- `package.json`: Package metadata and `sokumise-mcp` binary entry point.
+- `server.json`: Official MCP Registry manifest.
+
+### Option 1: Run Locally with Node.js (>=20)
+```bash
+git clone https://github.com/ps012025/sokumise-mcp.git
+cd sokumise-mcp
+node index.mjs
+```
+
+Test `tools/list` locally:
+```bash
+printf '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+' | node index.mjs
+```
+
+### Option 2: Run Locally with Docker
+```bash
+docker build -t sokumise-mcp .
+docker run -i --rm sokumise-mcp
+```
+
+### Option 3: MCP Client Configuration (Local STDIO)
+```json
+{
+  "mcpServers": {
+    "sokumise-mcp": {
+      "command": "node",
+      "args": ["/path/to/sokumise-mcp/index.mjs"],
+      "env": {
+        "SOKUMISE_API_KEY": "optional_for_free_preview"
+      }
+    }
+  }
+}
+```
+
+### Option 4: Hosted Streamable HTTP Endpoint
 
 ```json
 {
