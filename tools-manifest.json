@@ -1,0 +1,630 @@
+{
+  "tools": [
+    {
+      "name": "souba_discover",
+      "description": "Discover Sokumise catalog coverage, available free and paid endpoints, and x402 v2 payment gate settings. Call this at session start before searching SKUs or calling utility tools. Completely free with no API key or credits required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free"
+    },
+    {
+      "name": "souba_search_preview",
+      "description": "Search 16,000+ Japanese TCG, Gunpla, and hobby SKUs by Japanese or English keyword to get reference avgYen, measuredAt, sampleCount, confidence, and availablePaidFields. Use this free preview to identify exact SKU IDs before calling souba_search_full or souba_get_sku. No API key or credits required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search keyword in Japanese or English (product name, set code, model number, or JAN, e.g. 'ポケモンカード' or 'Charizard 151').",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of matching SKUs to return (1-50, default 10).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free",
+      "example": {
+        "q": "ポケモンカード",
+        "limit": 3
+      }
+    },
+    {
+      "name": "souba_search_full",
+      "description": "Search Japanese hobby SKUs and return full paid signals including provenance, condition-segmented pricing, post-Section 321 US landedCostUs, history returns/volatility, and high/low analytics. Use this instead of souba_search_preview when you need complete quantitative signals. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search keyword in Japanese or English (product name, set code, or model number).",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of full-signal SKU records to return (1-50, default 10).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "keyed",
+      "example": {
+        "q": "ポケモンカード",
+        "limit": 3
+      }
+    },
+    {
+      "name": "souba_feed",
+      "description": "Fetch ranked Japanese hobby market feeds for movers, leading signals, cross-border arbitrage, price gaps, or trending items. Use this when scanning market-wide opportunities rather than looking up a single SKU. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "feed": {
+            "type": "string",
+            "description": "Market feed slice to retrieve (movers, leading, arbitrage, gap, or trending; default 'movers').",
+            "enum": [
+              "movers",
+              "leading",
+              "arbitrage",
+              "gap",
+              "trending"
+            ],
+            "default": "movers"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of ranked feed rows to return (1-50, default 10).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "keyed",
+      "example": {
+        "feed": "movers",
+        "limit": 5
+      }
+    },
+    {
+      "name": "souba_get_sku",
+      "description": "Fetch a specific Japanese hobby SKU by exact ID. Use fields='preview' for free confidence and availablePaidFields metadata, or fields='full' for provenance, pricing, US landedCostUs, history, and signals. Preview is free; full mode requires an ssk_ key, scred_ credit, or x402 payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Exact catalog SKU identifier (e.g. 'pokemon-mew-151').",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "string",
+            "description": "Response detail level: 'preview' (free) or 'full' (paid signals; default 'preview').",
+            "enum": [
+              "preview",
+              "full"
+            ],
+            "default": "preview"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "preview_or_keyed",
+      "example": {
+        "id": "pokemon-mew-151",
+        "fields": "preview"
+      }
+    },
+    {
+      "name": "souba_get_freshness",
+      "description": "Inspect catalog-wide observation freshness and coverage metrics, including latestMeasuredDate, measuredAgeDays, freshWithin7d, measuredSkuCount, and staleOver14d. Call this before running price analytics to verify current data SLA quality. Completely free with no API key required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free"
+    },
+    {
+      "name": "souba_telemetry",
+      "description": "Retrieve live operational telemetry from machineAgentOpen, including x402 handshake readiness, Firestore settlement counts, Bazaar discovery status, health latency, and live FX endpoint URL. Use this to verify service health before executing paid flows. Completely free with no API key required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free"
+    },
+    {
+      "name": "souba_get_balance",
+      "description": "Inspect remaining quota and scred_ prepaid credit balance for the supplied X-Souba-Api-Credit or X-Souba-Api-Key headers. Use this before batch queries to verify available request budget. Completely free and consumes 0 credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free"
+    },
+    {
+      "name": "souba_get_price_history",
+      "description": "Retrieve time-series price history for an exact SKU ID with synthetic catalog_history_rollover entries excluded. Use fields='preview' for latest observed date and freshness SLA, or fields='full' for historySeries plus 7d/30d/90d returns and volatility. Preview is free; full mode requires a key, credit, or x402 payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Exact catalog SKU identifier (e.g. 'pokemon-mew-151').",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "string",
+            "description": "History detail level: 'preview' (free SLA summary) or 'full' (time-series & volatility; default 'preview').",
+            "enum": [
+              "preview",
+              "full"
+            ],
+            "default": "preview"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "preview_or_keyed",
+      "example": {
+        "id": "pokemon-mew-151",
+        "fields": "preview"
+      }
+    },
+    {
+      "name": "souba_get_sources",
+      "description": "Retrieve the data sources compliance registry, freshness SLA thresholds, live FX feed link, and exact scoring formulas (leadingScore weights, arbitrage cutoffs, post-Section 321 landed cost). Use this to audit methodology and provenance rules. Completely free with no API key required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free"
+    },
+    {
+      "name": "souba_market_snapshot",
+      "description": "Fetch a market-wide daily snapshot containing top movers, top cross-border arbitrage pairs, category totals, and daily FX rates. Use this for daily portfolio or market briefings across all 28 categories. Requires an ssk_ API key, scred_ credit, or x402 payment.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of rows per snapshot section (1-50, default 10).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "keyed",
+      "example": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "souba_sandbox_preview",
+      "description": "Return a deterministic test fixture mirroring the full keyed SKU and price-history response schemas. Use this to test client parsing and x402 integration pipelines safely without spending USDC or consuming credits. Completely free with no API key required.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "string",
+            "description": "Fixture scope to return: 'sku' or 'history' (default 'history').",
+            "enum": [
+              "sku",
+              "history"
+            ],
+            "default": "history"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "free",
+      "example": {
+        "include": "history"
+      }
+    },
+    {
+      "name": "souba_get_japan_sold_evidence",
+      "description": "Retrieve verified Japan Sold Evidence (sokumise.japan_sold_evidence.v1) for an exact SKU ID. Use preview=true to check eligibility and price for free; paid full mode requires scred_/ssk_ or x402 and only charges for VERIFIED_SOLD + approved_derived SKUs (otherwise returns not_eligible at $0).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Exact catalog SKU identifier (e.g. 'pokemon-charizard-ex').",
+            "minLength": 1
+          },
+          "preview": {
+            "type": "boolean",
+            "description": "Force free eligibility preview (default true when unauthenticated).",
+            "default": true
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium",
+      "example": {
+        "id": "pokemon-charizard-ex",
+        "preview": true
+      }
+    },
+    {
+      "name": "souba_jp_offer_preflight",
+      "description": "Normalize Japanese EC and flea-market listing titles, pack quantities (single/BOX/carton/set), price ranges, tax modes, stock availability, and GTIN/JAN check digits. Use this preflight guard before price comparisons to filter out empty boxes and per-pack bait listings. Free preview or $0.001/op in paid mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Japanese product listing title to normalize (e.g. 'ポケモンカード151 12パック入りBOX 税込').",
+            "minLength": 1
+          },
+          "price": {
+            "type": "string",
+            "description": "Optional price string or range (e.g. '1,200〜1,500円')."
+          },
+          "availability": {
+            "type": "string",
+            "description": "Optional stock status text (e.g. '在庫あり')."
+          },
+          "barcode": {
+            "type": "string",
+            "description": "Optional 8-to-14 digit JAN/GTIN barcode string to validate check digit."
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Set true to require paid execution (triggers x402 402 challenge if unauthenticated); false or omitted uses free preview when available.",
+            "default": false
+          },
+          "maxCostUsd": {
+            "type": "number",
+            "description": "Maximum allowed per-call cost in USD (default 0.001).",
+            "minimum": 0,
+            "default": 0.001
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional idempotency key to prevent duplicate credit charges on retries.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium",
+      "example": {
+        "title": "ポケモンカード151 12パック入りBOX 税込",
+        "price": "14800円",
+        "availability": "在庫あり"
+      }
+    },
+    {
+      "name": "souba_data_join_guard",
+      "description": "Verify dataset join cardinality (1:1, 1:N, N:1, N:M), composite keys, unit synonyms, time periods, null/orphan keys, and row inflation before joining two tables. Use this before merging marketplace feeds or analytics tables to prevent silent metric inflation. Free preview or $0.001/op in paid mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "object",
+            "description": "Left dataset spec (granularity, unit, period, joinKeys, rows)."
+          },
+          "right": {
+            "type": "object",
+            "description": "Right dataset spec (granularity, unit, period, joinKeys, rows)."
+          },
+          "expectedCardinality": {
+            "type": "string",
+            "description": "Expected join cardinality between left and right datasets.",
+            "enum": [
+              "one_to_one",
+              "one_to_many",
+              "many_to_one",
+              "many_to_many"
+            ]
+          },
+          "aggregationIntent": {
+            "type": "string",
+            "description": "Optional description of downstream aggregation (e.g. 'sum_revenue', 'latest_price')."
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Set true to require paid execution (triggers x402 402 challenge if unauthenticated); false or omitted uses free preview when available.",
+            "default": false
+          },
+          "maxCostUsd": {
+            "type": "number",
+            "description": "Maximum allowed per-call cost in USD (default 0.001).",
+            "minimum": 0,
+            "default": 0.001
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional idempotency key to prevent duplicate credit charges on retries.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium"
+    },
+    {
+      "name": "souba_silent_success_check",
+      "description": "Detect HTTP 200 responses that silently ignore requested filters or constraints, and flag not_verifiable payloads when constraint fields are missing. Use this post-fetch guard after calling external APIs to catch silent partial/unfiltered responses. Free preview or $0.001/op in paid mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "httpStatus": {
+            "type": "number",
+            "description": "Observed HTTP status code from the upstream response (default 200).",
+            "minimum": 100,
+            "maximum": 599,
+            "default": 200
+          },
+          "requestedConstraints": {
+            "type": "object",
+            "description": "Key-value map of query filters or constraints sent to the upstream API."
+          },
+          "responseBody": {
+            "type": "object",
+            "description": "Parsed JSON response body returned by the upstream API to audit."
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Set true to require paid execution (triggers x402 402 challenge if unauthenticated); false or omitted uses free preview when available.",
+            "default": false
+          },
+          "maxCostUsd": {
+            "type": "number",
+            "description": "Maximum allowed per-call cost in USD (default 0.001).",
+            "minimum": 0,
+            "default": 0.001
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional idempotency key to prevent duplicate credit charges on retries.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "responseBody"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium"
+    },
+    {
+      "name": "souba_retry_slot",
+      "description": "Compute a deterministic, dispersed multi-agent backoff slot in milliseconds using endpointKey, agentId, retrySequence, and requestId. Use this after HTTP 429 or transient errors to prevent thundering-herd retry collisions across concurrent agents. Free preview or $0.001/op in paid mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "endpointKey": {
+            "type": "string",
+            "description": "Target upstream endpoint or rate-limit bucket identifier (e.g. 'mercari-search').",
+            "minLength": 1
+          },
+          "agentId": {
+            "type": "string",
+            "description": "Optional caller agent identifier for per-agent jitter dispersion."
+          },
+          "retrySequence": {
+            "type": "number",
+            "description": "1-based retry attempt sequence number (minimum 1, default 1).",
+            "minimum": 1,
+            "default": 1
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional request correlation ID for deterministic slot seeding."
+          },
+          "retryAfterSec": {
+            "type": "number",
+            "description": "Optional Retry-After header value in seconds from the 429 response.",
+            "minimum": 0
+          },
+          "remainingQuota": {
+            "type": "number",
+            "description": "Optional remaining rate-limit quota reported by upstream headers.",
+            "minimum": 0
+          },
+          "concurrentAgents": {
+            "type": "number",
+            "description": "Estimated number of concurrent agents sharing the same endpoint bucket (minimum 1).",
+            "minimum": 1
+          },
+          "attempt": {
+            "type": "number",
+            "description": "Alias for retry attempt number (minimum 1).",
+            "minimum": 1
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Set true to require paid execution (triggers x402 402 challenge if unauthenticated); false or omitted uses free preview when available.",
+            "default": false
+          },
+          "maxCostUsd": {
+            "type": "number",
+            "description": "Maximum allowed per-call cost in USD (default 0.001).",
+            "minimum": 0,
+            "default": 0.001
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional idempotency key to prevent duplicate credit charges on retries.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "endpointKey"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium"
+    },
+    {
+      "name": "souba_tool_diet",
+      "description": "Select a compact subset of MCP tools matching a bilingual Japanese or English task description while preserving inputSchema, riskLevel, and context budget. Use this before LLM inference when tool catalogs are large to cut prompt token overhead. Free preview or $0.001/op in paid mode.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskDescription": {
+            "type": "string",
+            "description": "Natural-language task description in Japanese or English.",
+            "minLength": 1
+          },
+          "tools": {
+            "type": "array",
+            "description": "Array of candidate MCP tool definitions (name, description, inputSchema).",
+            "items": {
+              "type": "object"
+            }
+          },
+          "maxTools": {
+            "type": "number",
+            "description": "Maximum number of selected tools to return (1-20, default 5).",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+          },
+          "maxContextChars": {
+            "type": "number",
+            "description": "Optional character budget ceiling for the returned tool schemas.",
+            "minimum": 200
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "Set true to require paid execution (triggers x402 402 challenge if unauthenticated); false or omitted uses free preview when available.",
+            "default": false
+          },
+          "maxCostUsd": {
+            "type": "number",
+            "description": "Maximum allowed per-call cost in USD (default 0.001).",
+            "minimum": 0,
+            "default": 0.001
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional idempotency key to prevent duplicate credit charges on retries.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "taskDescription",
+          "tools"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false
+      },
+      "payment": "freemium"
+    }
+  ]
+}

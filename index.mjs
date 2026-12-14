@@ -1,9 +1,13 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
 import readline from "node:readline";
 
 const ENDPOINT = process.env.SOKUMISE_MCP_ENDPOINT || "https://asia-northeast1-sokumise-souba.cloudfunctions.net/soubaMcpHttp";
 const API_KEY = process.env.SOKUMISE_API_KEY || "";
 const CREDIT_TOKEN = process.env.SOKUMISE_CREDIT_TOKEN || "";
+const LOCAL_TOOLS_MANIFEST = JSON.parse(
+  readFileSync(new URL("./tools-manifest.json", import.meta.url), "utf8"),
+);
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 
@@ -17,6 +21,10 @@ rl.on("line", async (line) => {
     return;
   }
   const hasId = req && Object.prototype.hasOwnProperty.call(req, "id") && req.id !== null && req.id !== undefined;
+  if (req?.method === "tools/list" && hasId) {
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: req.id, result: LOCAL_TOOLS_MANIFEST }) + "\n");
+    return;
+  }
   try {
     const headers = {
       "Content-Type": "application/json",
