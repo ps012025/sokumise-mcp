@@ -120,10 +120,19 @@ Optional headers for paid full-signal queries:
 
 ---
 
+## Example Prompts for Your Agent
+
+- *"Check the clean Japanese sold median and sample count `n` for Sylveon ex SAR (SV8a) or Shanks SEC Parallel (OP01-120) and compare it with US landed cost."*
+- *"レックウザVMAX SA（美品）を国内フリマ4社で売った場合の手残り額を比較し、出品罠の注意点を出して"*
+
+---
+
 ## Discovery & Documentation
 
 - **API & MCP Portal**: https://sokumise.com/api
-- **US Collector Portal**: https://sokumise.com/en
+- **US Collector Portal (EN)**: https://sokumise.com/en
+- **Pokémon Exact MI (EN)**: https://sokumise.com/en/pokemon
+- **One Piece Exact MI (EN)**: https://sokumise.com/en/onepiece
 - **MCP Server Card**: https://sokumise.com/.well-known/mcp-server-card.json
 - **Agent Products (`x402 v2`)**: https://sokumise.com/.well-known/agent-products.json
 - **Machine Onboarding**: https://sokumise.com/.well-known/machine-onboarding.json
