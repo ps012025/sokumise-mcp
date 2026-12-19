@@ -3,6 +3,7 @@
 [![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue)](https://sokumise.com/.well-known/mcp-server-card.json)
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20%2F%20Solana-emerald)](https://sokumise.com/.well-known/agent-products.json)
 [![llms.txt](https://img.shields.io/badge/llms.txt-enabled-zinc)](https://sokumise.com/llms.txt)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ps012025/sokumise-mcp)](https://m8ven.ai/mcp/ps012025/sokumise-mcp?s=readme)
 
 **Noise-filtered Japanese TCG, Gunpla & Hobby price intelligence and Agent Utility Rail for AI agents.**
 
